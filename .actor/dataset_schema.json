@@ -1,0 +1,88 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Podcast RSS & Guest Intelligence",
+      "transformation": {
+        "fields": [
+          "priority_score",
+          "activity_score",
+          "activity_tier",
+          "show_title",
+          "publisher_name",
+          "primary_genre",
+          "total_episodes",
+          "avg_cadence_days",
+          "avg_episode_duration_min",
+          "days_since_last_episode",
+          "topic_tags",
+          "recent_guests",
+          "feed_url",
+          "apple_podcasts_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "priority_score": {
+            "label": "Priority",
+            "format": "number"
+          },
+          "activity_score": {
+            "label": "Activity",
+            "format": "number"
+          },
+          "activity_tier": {
+            "label": "Cadence Tier",
+            "format": "text"
+          },
+          "show_title": {
+            "label": "Podcast Show",
+            "format": "text"
+          },
+          "publisher_name": {
+            "label": "Publisher / Host",
+            "format": "text"
+          },
+          "primary_genre": {
+            "label": "Genre",
+            "format": "text"
+          },
+          "total_episodes": {
+            "label": "Episodes",
+            "format": "number"
+          },
+          "avg_cadence_days": {
+            "label": "Avg Cadence (d)",
+            "format": "number"
+          },
+          "avg_episode_duration_min": {
+            "label": "Avg Min",
+            "format": "number"
+          },
+          "days_since_last_episode": {
+            "label": "Days Since Last",
+            "format": "number"
+          },
+          "topic_tags": {
+            "label": "Topic Tags",
+            "format": "array"
+          },
+          "recent_guests": {
+            "label": "Recent Guests",
+            "format": "array"
+          },
+          "feed_url": {
+            "label": "RSS Feed",
+            "format": "link"
+          },
+          "apple_podcasts_url": {
+            "label": "Apple Podcasts",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

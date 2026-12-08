@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "apify-actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when a Podcast RSS & Apple iTunes Intelligence run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "itunes-podcast-search",
+      "title": "Apple iTunes Podcast Search API Call",
+      "description": "Charged per official Apple iTunes Podcast Search API request.",
+      "priceUsd": 0.008,
+      "priceMicroUsd": 8000
+    },
+    {
+      "eventName": "podcast-rss-parsed",
+      "title": "Public Podcast RSS/Atom Feed Parsed",
+      "description": "Charged per public RSS 2.0 or Atom XML feed fetched, SSRF-validated, and parsed.",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    },
+    {
+      "eventName": "podcast-intel-emitted",
+      "title": "Enriched Podcast Intelligence Record Emitted",
+      "description": "Charged per deduplicated, cadence-scored, Zero-PII podcast intelligence record emitted to output.",
+      "priceUsd": 0.003,
+      "priceMicroUsd": 3000
+    }
+  ]
+}

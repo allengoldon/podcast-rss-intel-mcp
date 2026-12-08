@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "podcast-rss-intel-mcp",
+  "title": "Podcast RSS & Apple iTunes Show & Guest Intelligence Radar MCP",
+  "description": "Discover podcasts via the official Apple iTunes Podcast Search API and parse public RSS 2.0 / Atom XML feeds for update cadence & activity scoring, episode summaries, durations, topic tags, public guest mentions, PODCAST_INTEL_BRIEF.md generation, Zero-PII scrubbing, SSRF defense, and JSON-RPC 2.0 MCP Server support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

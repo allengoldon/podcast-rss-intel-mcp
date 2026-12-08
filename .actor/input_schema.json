@@ -1,0 +1,146 @@
+{
+  "title": "Podcast RSS & Apple iTunes Intelligence Input",
+  "description": "Search the official Apple iTunes Podcast Search API and parse public RSS 2.0 / Atom XML feeds for update cadence & activity scoring, episode summaries, durations, topic tags, and public guest mentions.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "query": {
+      "title": "Podcast Search Query",
+      "type": "string",
+      "description": "Primary search term sent to the Apple iTunes Podcast Search API (for example: artificial intelligence, venture capital, cybersecurity, SaaS, biotech). Leave empty when inspecting rssUrls only.",
+      "editor": "textfield",
+      "default": "artificial intelligence",
+      "prefill": "artificial intelligence"
+    },
+    "keywords": {
+      "title": "Topic & Episode Keywords",
+      "type": "array",
+      "description": "Optional topic keywords matched against show titles, descriptions, categories, episode titles, and summaries.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "AI",
+        "LLM",
+        "founder"
+      ]
+    },
+    "rssUrls": {
+      "title": "Direct Public RSS / Atom Feed URLs",
+      "type": "array",
+      "description": "Optional list of direct public podcast RSS 2.0 or Atom XML feed URLs to inspect alongside or instead of iTunes discovery.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "country": {
+      "title": "iTunes Storefront Country",
+      "type": "string",
+      "description": "Two-letter Apple iTunes Storefront ISO country code (for example: US, GB, CA, AU, DE, JP).",
+      "editor": "textfield",
+      "default": "US",
+      "prefill": "US"
+    },
+    "lang": {
+      "title": "Language Filter (Optional)",
+      "type": "string",
+      "description": "Optional ISO language prefix filter (for example: en, es, de, fr, ja). Leave empty for all languages.",
+      "editor": "textfield",
+      "default": "",
+      "prefill": ""
+    },
+    "explicitFilter": {
+      "title": "Explicit Advisory Filter",
+      "type": "string",
+      "description": "Filter shows by Apple explicit rating: all, clean, or explicit.",
+      "editor": "select",
+      "enum": [
+        "all",
+        "clean",
+        "explicit"
+      ],
+      "default": "all"
+    },
+    "minEpisodes": {
+      "title": "Minimum Total Episodes",
+      "type": "integer",
+      "description": "Minimum published episode count required to retain a podcast show (0 disables the floor).",
+      "editor": "number",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "onlyActive": {
+      "title": "Only Active Podcasts",
+      "type": "boolean",
+      "description": "When enabled, excludes dormant shows whose latest episode is older than activeWithinDays.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "activeWithinDays": {
+      "title": "Active Window (Days)",
+      "type": "integer",
+      "description": "Maximum days since the latest episode for a show to be considered active.",
+      "editor": "number",
+      "default": 90,
+      "prefill": 90,
+      "minimum": 1,
+      "maximum": 730
+    },
+    "maxItunesResults": {
+      "title": "Max iTunes Search Results",
+      "type": "integer",
+      "description": "Maximum podcast shows fetched from the Apple iTunes Podcast Search API (1-100).",
+      "editor": "number",
+      "default": 15,
+      "prefill": 15,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "maxFeedsToFetch": {
+      "title": "Max RSS / Atom Feeds to Parse",
+      "type": "integer",
+      "description": "Upper limit on live RSS 2.0 / Atom XML feeds fetched and parsed per run (each parsed feed triggers one podcast-rss-parsed PPE event).",
+      "editor": "number",
+      "default": 10,
+      "prefill": 10,
+      "minimum": 0,
+      "maximum": 50
+    },
+    "maxEpisodesPerFeed": {
+      "title": "Recent Episodes Per Feed",
+      "type": "integer",
+      "description": "Maximum number of recent episodes extracted per podcast feed for cadence scoring, topic tags, guest mentions, and summaries.",
+      "editor": "number",
+      "default": 5,
+      "prefill": 5,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "maxOutputItems": {
+      "title": "Max Output Shows",
+      "type": "integer",
+      "description": "Maximum number of ranked, deduplicated podcast intelligence records emitted to the dataset.",
+      "editor": "number",
+      "default": 15,
+      "prefill": 15,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "allowHttpFeeds": {
+      "title": "Allow Public HTTP RSS Feeds",
+      "type": "boolean",
+      "description": "Allow public http:// RSS feed URLs (subject to identical public-IP DNS and redirect SSRF checks) in addition to https:// feeds.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}
