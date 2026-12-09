@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "podcast-rss-intel-mcp"
+version = "0.1.0"
+description = "Apple iTunes Podcast Search API and RSS 2.0 / Atom 1.0 feed intelligence radar CLI and JSON-RPC 2.0 MCP server."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "DevPulse Labs"}]
+keywords = ["mcp", "model-context-protocol", "podcast", "rss", "itunes", "media-intelligence", "apify"]
+dependencies = []
+
+[project.optional-dependencies]
+apify = ["apify>=2.0.0,<5.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/allengoldon/podcast-rss-intel-mcp"
+Repository = "https://github.com/allengoldon/podcast-rss-intel-mcp"
+
+[project.scripts]
+podcast-rss-intel-mcp = "src.main:main"
+podcast-rss-intel-mcp-server = "src.mcp_server:run_mcp_stdio"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
