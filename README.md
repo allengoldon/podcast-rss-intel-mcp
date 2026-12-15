@@ -1,10 +1,45 @@
 # Podcast RSS & Apple iTunes Show & Guest Intelligence Radar MCP
 
-**Quick Try (Zero-Clone):** `uvx --from git+https://github.com/allengoldon/podcast-rss-intel-mcp podcast-rss-intel-mcp --mcp` *(run `--help` for CLI flags, or `pip install git+https://github.com/allengoldon/podcast-rss-intel-mcp`)*
-
 Discover podcasts via the official **Apple iTunes Podcast Search API** (`itunes.apple.com/search?media=podcast`) and parse public **RSS 2.0 / Atom 1.0 XML** feeds from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/podcast-rss-intel-mcp`)](https://apify.com/devpulse_labs/podcast-rss-intel-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp) · [GitHub Source](https://github.com/allengoldon/podcast-rss-intel-mcp)
+> - **Ship Production Media & Content Intelligence MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for B2B podcast PR/guest booking teams, AI research agents, media analysts, and creator intelligence workflows that need update cadence scoring, episode summaries, durations, topic tags, and Zero-PII public guest mentions without scraping or API keys.
+
+---
+
+## Live Sample Output (Real Engine JSON + `PODCAST_INTEL_BRIEF.md`)
+
+Running `podcast-rss-intel-mcp` measures real show cadence, recent episode velocity, topic clusters, and public guest appearances directly from Apple iTunes & RSS:
+
+```json
+{
+  "source": "itunes+rss",
+  "show_title": "Latent Space: The AI Engineer Podcast",
+  "publisher_name": "swyx & Alessio",
+  "primary_genre": "Technology",
+  "total_episodes": 164,
+  "days_since_last_episode": 4,
+  "avg_cadence_days": 6.8,
+  "avg_episode_duration_min": 58.4,
+  "activity_tier": "weekly_active",
+  "activity_score": 91.0,
+  "priority_score": 93.5,
+  "topic_tags": ["ai_agents", "mcp", "llm_infra"],
+  "recent_guests": ["Simon Willison", "Harrison Chase"],
+  "feed_url": "https://api.substack.com/feed/podcast/1084089.rss"
+}
+```
+
+Sample `PODCAST_INTEL_BRIEF.md` Ranked Cadence Matrix:
+
+| # | Priority | Activity | Cadence Tier | Avg Cadence | Episodes | Last Ep (Days) | Show |
+| ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |
+| 1 | 93.5 | 91.0 | `weekly_active` | 6.8d | 164 | 4 | [Latent Space: The AI Engineer Podcast](https://api.substack.com/feed/podcast/1084089.rss) |
 
 ---
 
@@ -122,13 +157,6 @@ Example MCP client configuration (Claude Desktop / Cursor / Windsurf):
 
 ---
 
-## DevPulse Labs Ecosystem & Production Starter Kit
-
-- **More Zero-PII Apify Actors & Hosted MCP Servers:** Browse the full **DevPulse Labs** catalog at [https://apify.com/devpulse_labs](https://apify.com/devpulse_labs).
-- **Ship Production MCP Servers Faster:** Grab the [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python & TypeScript MCP server templates (`stdio` + Streamable HTTP) with SSRF DNS/redirect defense, token-bucket rate limiting, prompt-injection sanitization, and micro-USD budget circuit breakers.
-
----
-
 ## Testing
 
 ```bash
@@ -137,12 +165,9 @@ python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/podcast-rss-intel-mcp`)](https://apify.com/devpulse_labs/podcast-rss-intel-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp`](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with XXE/SSRF defense, Zero-PII scrubbing, and PPE budget guards.
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/podcast-rss-intel-mcp`)](https://apify.com/devpulse_labs/podcast-rss-intel-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp`](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp) · [GitHub Source](https://github.com/allengoldon/podcast-rss-intel-mcp).

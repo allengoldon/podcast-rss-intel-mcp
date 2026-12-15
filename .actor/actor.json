@@ -13,5 +13,14 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "Podcast RSS & Apple iTunes Show Guest Intel MCP",
+  "seoDescription": "Zero-config podcast intelligence MCP querying official Apple iTunes Search and public RSS/Atom feeds for cadence, topics, and guests with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "MARKETING",
+    "LEAD_GENERATION",
+    "AI"
+  ],
+  "readme": "../README.md"
 }
