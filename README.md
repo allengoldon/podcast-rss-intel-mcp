@@ -1,4 +1,6 @@
 # Podcast RSS & Apple iTunes Show & Guest Intelligence Radar MCP
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-allengoldon-podcast-rss-intel-mcp-6df06d64/badge.svg)](https://www.tensorblock.co/mcp/servers/github-allengoldon-podcast-rss-intel-mcp-6df06d64)
+
 
 Discover podcasts via the official **Apple iTunes Podcast Search API** (`itunes.apple.com/search?media=podcast`) and parse public **RSS 2.0 / Atom 1.0 XML** feeds from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
 
