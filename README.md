@@ -1,14 +1,12 @@
 # Podcast RSS & Apple iTunes Show & Guest Intelligence Radar MCP
 
-Discover podcasts via the official **Apple iTunes Podcast Search API** (`itunes.apple.com/search?media=podcast`) and parse public **RSS 2.0 / Atom 1.0 XML** feeds from a single Apify Actor, standalone CLI, or **Model Context Protocol (MCP)** stdio server.
+**Discover podcasts via the official Apple iTunes Search API and parse public RSS 2.0 / Atom 1.0 XML feeds for release cadence scoring, episode summaries, durations, topic tags, and Zero-PII public guest mentions — zero scraping, zero API keys.**
 
-> **Run 24×7 Hosted or Upgrade Your Workflow:**
-> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/podcast-rss-intel-mcp`)](https://apify.com/devpulse_labs/podcast-rss-intel-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp) · [GitHub Source](https://github.com/allengoldon/podcast-rss-intel-mcp)
-> - **Ship Production Media & Content Intelligence MCP Servers Faster?** → [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit)
-> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
-> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+| ☁️ Try Hosted Cloud MCP (24×7) | ⚡ Run Zero-Install via `uvx` | 📄 White-Label Preview & Starter Kit |
+| --- | --- | --- |
+| [**Launch on Apify Cloud MCP →**](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp)<br>[Apify Store (`devpulse_labs`)](https://apify.com/devpulse_labs/podcast-rss-intel-mcp) | [**Copy `.vscode/mcp.json` & `uvx` →**](#quick-start-zero-install-uvx--ide-mcp-setup)<br>[GitHub Source](https://github.com/allengoldon/podcast-rss-intel-mcp) | [**Preview White-Label Agency PDF (`Cmd/Ctrl+P`) →**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html)<br>[**Buy MCP Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) · [**All-Access ($99/$149)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
 
-Built for B2B podcast PR/guest booking teams, AI research agents, media analysts, and creator intelligence workflows that need update cadence scoring, episode summaries, durations, topic tags, and Zero-PII public guest mentions without scraping or API keys.
+> **Free Browser Sandboxes, Playbook & CI Gate:** [**Free MCP Client Sandbox Tester**](https://allengoldon.github.io/mcp-client-sandbox-tester/) · [**Free MCP Config Studio**](https://allengoldon.github.io/mcp-config-studio/) · [**MCP Server SSRF & DNS-Pinning Production Guide**](https://allengoldon.github.io/guides/mcp-server-ssrf-dns-pinning-production-guide.html) · [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
 
 ---
 
@@ -43,72 +41,22 @@ Sample `PODCAST_INTEL_BRIEF.md` Ranked Cadence Matrix:
 
 ---
 
-## Key Capabilities
+## Quick Start: Zero-Install `uvx` & IDE MCP Setup
 
-- **100% Official Public Endpoints (Zero API Keys, Zero Scraping):**
-  - **Apple iTunes Podcast Search API:** `https://itunes.apple.com/search?media=podcast&entity=podcast`
-  - **Public Podcast RSS 2.0 & Atom 1.0 XML Feeds:** Parses syndicated RSS/Atom channels (`itunes:*`, `content:encoded`, `dc:creator`) discovered via `feedUrl` or passed directly via `rssUrls`.
-- **Update Cadence & Activity Scoring (0–100):** Computes average release cadence (days between episodes), 30-day & 90-day episode velocity, average episode duration, and classifies shows into `daily_active`, `weekly_active`, `biweekly_active`, `monthly_active`, `quarterly_active`, or `dormant`.
-- **Episode Summaries, Topic Tags & Public Guest Mentions:** Extracts recent episode titles, durations (`HH:MM:SS` / `MM:SS` / seconds), cleaned summaries, topic taxonomy tags, and public episode guest attributions (e.g., `with <Guest>`, `feat. <Guest>`, `Guest: <Guest>`).
-- **Executive Markdown Brief (`PODCAST_INTEL_BRIEF.md`):** Generates a ranked intelligence brief alongside the structured Apify Dataset and `OUTPUT` JSON report.
-- **Zero-PII Compliance by Design:** Explicitly omits `<itunes:owner>`, `<itunes:email>`, `<managingEditor>`, `<webMaster>`, and Atom `<author><email>` nodes; strips HTML and redacts any incidental email addresses or telephone numbers in show and episode descriptions.
-- **SSRF & XXE Hardened Networking:** Enforces allowlisted HTTPS on `itunes.apple.com`, validates public-IP DNS resolutions and every HTTP redirect hop on RSS feeds, rejects private/loopback/CGNAT/link-local/IMDS IPs and obfuscated IP literals, enforces memory ceilings, and blocks `<!DOCTYPE`/`<!ENTITY` XML payloads.
-- **Exact Micro-USD PPE Ledger:** Supports Apify Pay-Per-Event (PPE) billing with `math.isfinite()` protection for Unlimited platform runs and graceful soft-stopping under finite budget caps.
+No third-party dependencies required for local CLI or MCP mode (Python 3.9+ standard library only).
 
----
-
-## Pay-Per-Event (PPE) Pricing
-
-| Event Name | Description | Unit Price (USD) |
-| --- | --- | ---: |
-| `apify-actor-start` | Charged once per Actor run initialization | `$0.005` |
-| `itunes-podcast-search` | Charged per Apple iTunes Podcast Search API call | `$0.008` |
-| `podcast-rss-parsed` | Charged per public RSS 2.0 / Atom XML feed fetched and parsed | `$0.010` |
-| `podcast-intel-emitted` | Charged per deduplicated, scored, Zero-PII podcast record emitted | `$0.003` |
-
-Example run (1 iTunes search + 10 RSS feeds parsed + 10 shows emitted): `$0.005 + $0.008 + 10 × $0.010 + 10 × $0.003 = $0.143`.
-
----
-
-## Input Configuration
-
-| Field | Type | Default | Description |
-| --- | --- | --- | --- |
-| `query` | string | `"artificial intelligence"` | Primary search query sent to Apple iTunes Podcast Search API. |
-| `keywords` | stringList | `[]` | Optional topic keywords matched across show and episode text. |
-| `rssUrls` | stringList | `[]` | Optional direct public RSS 2.0 / Atom XML feed URLs to inspect. |
-| `country` | string | `"US"` | Two-letter Apple iTunes Storefront ISO country code. |
-| `lang` | string | `""` | Optional ISO language prefix filter (e.g., `en`, `es`, `de`). |
-| `explicitFilter` | string | `"all"` | Explicit advisory filter (`all`, `clean`, `explicit`). |
-| `minEpisodes` | integer | `1` | Minimum total episodes required to retain a show. |
-| `onlyActive` | boolean | `false` | Excludes dormant shows outside `activeWithinDays`. |
-| `activeWithinDays` | integer | `90` | Maximum days since latest episode for active classification (`1`–`730`). |
-| `maxItunesResults` | integer | `15` | Maximum shows retrieved from iTunes Search API (`1`–`100`). |
-| `maxFeedsToFetch` | integer | `10` | Maximum RSS/Atom feeds fetched and parsed (`0`–`50`). |
-| `maxEpisodesPerFeed` | integer | `5` | Recent episodes extracted per feed (`1`–`25`). |
-| `maxOutputItems` | integer | `15` | Maximum ranked podcast records emitted (`1`–`100`). |
-| `allowHttpFeeds` | boolean | `true` | Allow public `http://` RSS feeds (with full SSRF DNS/redirect checks). |
-| `maxBudgetCents` | integer | `0` | Optional soft budget cap in USD cents (`0` inherits Apify limits). |
-
----
-
-## Output Artifacts
-
-1. **Dataset (`items`):** Ranked, deduplicated podcast intelligence records containing `priority_score`, `activity_score`, `activity_tier`, `avg_cadence_days`, `episodes_last_30d`, `episodes_last_90d`, `avg_episode_duration_min`, `topic_tags`, `recent_guests`, `recent_episodes`, `feed_url`, and `apple_podcasts_url`.
-2. **Key-Value Store `OUTPUT`:** Full JSON execution report with per-source telemetry, deduplication counts, PPE billing breakdown, and ranked podcasts.
-3. **Key-Value Store `PODCAST_INTEL_BRIEF.md`:** Structured Markdown intelligence brief with cadence matrix and top-10 show/guest/episode action cards.
-
----
-
-## Local CLI Usage
-
-No third-party dependencies are required for local CLI or MCP mode (Python 3.9+ standard library only).
+### 1. Run Immediately via `uvx` (Zero Clone)
 
 ```bash
-# Search live Apple iTunes + parse RSS feeds (JSON output)
-python3 -B -m src.main --query "artificial intelligence" --max-feeds 5 --max-output-items 5
+# Search Apple iTunes podcasts + parse live RSS feeds via uvx
+uvx --from git+https://github.com/allengoldon/podcast-rss-intel-mcp \
+  podcast-rss-intel-mcp \
+  --query "artificial intelligence" \
+  --only-active \
+  --max-feeds 5 \
+  --format markdown
 
-# Emit PODCAST_INTEL_BRIEF.md and JSON report
+# Local CLI run exporting JSON + PODCAST_INTEL_BRIEF.md
 python3 -B -m src.main \
   --query "venture capital" \
   --keywords "founder,AI,seed" \
@@ -119,41 +67,95 @@ python3 -B -m src.main \
   --output-md ./out/PODCAST_INTEL_BRIEF.md
 ```
 
----
-
-## MCP Server Integration (JSON-RPC 2.0 over stdio)
-
-Start the MCP server directly:
-
-```bash
-python3 -B -m src.main --mcp
-```
-
-Example MCP client configuration (Claude Desktop / Cursor / Windsurf):
+### 2. VS Code (`.vscode/mcp.json`)
 
 ```json
 {
-  "mcpServers": {
+  "servers": {
     "podcast-rss-intel": {
-      "command": "python3",
-      "args": ["-B", "-m", "src.main", "--mcp"],
-      "cwd": "/path/to/podcast-rss-intel-mcp"
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/podcast-rss-intel-mcp",
+        "podcast-rss-intel-mcp",
+        "--mcp"
+      ]
     }
   }
 }
 ```
 
-### Exposed MCP Tools
+### 3. Claude Desktop / Cursor / Windsurf (`mcp.json`)
 
-- `search_podcasts_and_rss`: Queries Apple iTunes Podcast Search API and parses live RSS 2.0 / Atom XML feeds with activity scoring, summaries, durations, topic tags, and guest mentions.
-- `inspect_podcast_rss_feeds`: Directly inspects and scores explicit public podcast RSS 2.0 / Atom URLs.
-- `get_podcast_intel_brief`: Generates `PODCAST_INTEL_BRIEF.md` executive Markdown brief.
-- `list_intel_sources`: Returns official endpoints, Zero-PII/SSRF/XXE policy, and DevPulse Labs ecosystem links.
+```json
+{
+  "mcpServers": {
+    "podcast-rss-intel": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/allengoldon/podcast-rss-intel-mcp",
+        "podcast-rss-intel-mcp",
+        "--mcp"
+      ]
+    }
+  }
+}
+```
 
-### Exposed MCP Resources
+### 4. Hosted Cloud MCP (24×7 Zero-Maintenance)
 
-- `podcast-intel://sources`: JSON catalog of supported Apple iTunes & RSS/Atom specs.
-- `podcast-intel://pricing`: JSON Pay-Per-Event pricing schedule.
+- **One-Click Cloud MCP:** [`https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp`](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp)
+- **Apify Store Actor:** [`https://apify.com/devpulse_labs/podcast-rss-intel-mcp`](https://apify.com/devpulse_labs/podcast-rss-intel-mcp)
+
+---
+
+## Free CLI/MCP vs. Commercial Production Kits ($29–$49 / $99–$149 Bundle)
+
+| Capability | Free Open-Source CLI & MCP (MIT) | [MCP Production Starter Kit ($29 Starter / $49 Pro)](https://havsoul.gumroad.com/l/mcp-production-starter-kit) | [DevPulse All-Access Bundle ($99 Solo / $149 Team)](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) |
+| --- | :---: | :---: | :---: |
+| Live Apple iTunes Search + RSS 2.0/Atom cadence & guest JSON + MD | ✅ | ✅ | ✅ |
+| `uvx` Stdio MCP Server + Apify Cloud MCP integration | ✅ | ✅ | ✅ |
+| **5 Hardened Python & TypeScript MCP Server Templates (XXE/SSRF + PPE Guards)** | — | ✅ | ✅ |
+| **White-label Print/PDF Audit Templates + GEO/SEO & OpsGuard Packs** ([Live Preview](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html)) | — | — | ✅ |
+| **All 10+ Engineering, GEO/SEO, DevSecOps, FinOps & MCP Starter Kits (Save 60%+)** | — | — | ✅ |
+| **Pricing Model** | Free (MIT) / Pay-Per-Event on Apify | **One-time purchase (Commercial source license)** | **One-time purchase (All future v1.x updates)** |
+
+---
+
+## Key Capabilities
+
+- **100% Official Public Endpoints (Zero API Keys, Zero Scraping):** Queries `https://itunes.apple.com/search?media=podcast&entity=podcast` and parses syndicated RSS 2.0 / Atom 1.0 XML channels (`itunes:*`, `content:encoded`, `dc:creator`).
+- **Cadence, Velocity & Guest Intelligence:** Computes average release cadence, 30d/90d velocity, average duration, activity tier (`daily_active` through `dormant`), topic tags, and public episode guest attributions.
+- **Zero-PII, XXE & SSRF Hardening:** Explicitly omits `<itunes:owner>`, `<itunes:email>`, `<managingEditor>`, `<webMaster>`, and Atom `<author><email>`; blocks `<!DOCTYPE`/`<!ENTITY` XML payloads; validates public DNS and every redirect hop against private/loopback/CGNAT/link-local/IMDS IPs.
+
+---
+
+## Pay-Per-Event (PPE) Pricing & Input Configuration
+
+| Event Name | Description | Unit Price (USD) |
+| --- | --- | ---: |
+| `apify-actor-start` | Charged once per Actor run initialization | `$0.005` |
+| `itunes-podcast-search` | Charged per Apple iTunes Podcast Search API call | `$0.008` |
+| `podcast-rss-parsed` | Charged per public RSS 2.0 / Atom XML feed fetched and parsed | `$0.010` |
+| `podcast-intel-emitted` | Charged per deduplicated, scored, Zero-PII podcast record emitted | `$0.003` |
+
+Example run (1 iTunes search + 10 RSS feeds + 10 shows emitted): `$0.005 + $0.008 + 10 × $0.010 + 10 × $0.003 = $0.143`.
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` / `keywords` | string / stringList | `"artificial intelligence"` / `[]` | iTunes search query and topic keywords. |
+| `rssUrls` / `country` / `lang` | stringList / string | `[]` / `"US"` / `""` | Direct public RSS/Atom URLs, storefront country, and ISO language. |
+| `onlyActive` / `activeWithinDays` | boolean / integer | `false` / `90` | Filter out dormant shows outside active recency window. |
+| `maxFeedsToFetch` / `maxOutputItems` | integer | `10` / `15` | Max RSS feeds fetched (`0–50`) and ranked shows emitted (`1–100`). |
+| `allowHttpFeeds` / `maxBudgetCents` | boolean / integer | `true` / `0` | Allow public HTTP feeds (SSRF-checked) and optional soft budget cap. |
+
+### Exposed MCP Tools & Resources
+
+- **Tools:** `search_podcasts_and_rss`, `inspect_podcast_rss_feeds`, `get_podcast_intel_brief`, `list_intel_sources`
+- **Resources:** `podcast-intel://sources`, `podcast-intel://pricing`
+- **Output Artifacts:** Apify Dataset (`items`), Key-Value Store `OUTPUT`, Key-Value Store `PODCAST_INTEL_BRIEF.md`.
 
 ---
 
@@ -167,7 +169,7 @@ python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 ## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Solo / $49 Team)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with XXE/SSRF defense, Zero-PII scrubbing, and PPE budget guards.
-- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
-- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **Vertical Toolkit:** [**MCP Production Starter Kit ($29 Starter / $49 Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 battle-tested Python stdlib & TypeScript MCP server templates (`stdio` + Streamable HTTP) with XXE/SSRF defense, Zero-PII scrubbing, and PPE budget guards ([**White-Label PDF Preview**](https://allengoldon.github.io/previews/ai-geo-agency-audit-report.html) — `Cmd/Ctrl+P`).
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Install [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate) ([Source](https://github.com/allengoldon/devpulse-ai-ready-pr-gate)).
 - **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/podcast-rss-intel-mcp`)](https://apify.com/devpulse_labs/podcast-rss-intel-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp`](https://mcp.apify.com/?actors=devpulse_labs/podcast-rss-intel-mcp) · [GitHub Source](https://github.com/allengoldon/podcast-rss-intel-mcp).

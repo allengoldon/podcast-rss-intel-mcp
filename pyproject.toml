@@ -1,15 +1,40 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "podcast-rss-intel-mcp"
 version = "0.1.0"
-description = "Apple iTunes Podcast Search API and RSS 2.0 / Atom 1.0 feed intelligence radar CLI and JSON-RPC 2.0 MCP server."
+description = "Zero-config Apple iTunes Podcast Search & RSS 2.0/Atom Show Cadence, Episode & Guest Intelligence Radar MCP with PODCAST_INTEL_BRIEF.md generation."
 readme = "README.md"
 requires-python = ">=3.9"
-authors = [{name = "DevPulse Labs"}]
-keywords = ["mcp", "model-context-protocol", "podcast", "rss", "itunes", "media-intelligence", "apify"]
+license = {text = "MIT"}
+authors = [
+  {name = "DevPulse Labs"}
+]
+keywords = [
+  "podcast",
+  "rss",
+  "atom",
+  "itunes",
+  "media-intelligence",
+  "guest-discovery",
+  "content-research",
+  "mcp",
+  "apify"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search"
+]
 dependencies = []
 
 [project.optional-dependencies]
@@ -18,10 +43,11 @@ apify = ["apify>=2.0.0,<5.0.0"]
 [project.urls]
 Homepage = "https://github.com/allengoldon/podcast-rss-intel-mcp"
 Repository = "https://github.com/allengoldon/podcast-rss-intel-mcp"
+Issues = "https://github.com/allengoldon/podcast-rss-intel-mcp/issues"
+Catalog = "https://apify.com/devpulse_labs"
 
 [project.scripts]
 podcast-rss-intel-mcp = "src.main:main"
-podcast-rss-intel-mcp-server = "src.mcp_server:run_mcp_stdio"
 
 [tool.setuptools.packages.find]
 where = ["."]
